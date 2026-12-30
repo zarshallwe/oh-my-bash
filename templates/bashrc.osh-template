@@ -7,14 +7,8 @@ esac
 # Path to your oh-my-bash installation.
 export OSH=~/.oh-my-bash
 
-# Set name of the theme to load. Optionally, if you set this to "random"
-# it'll load a random theme each time that oh-my-bash is loaded.
-OSH_THEME="font"
-
-# If you set OSH_THEME to "random", you can ignore themes you don't like.
-# OMB_THEME_RANDOM_IGNORED=("powerbash10k" "wanelo")
-# You can also specify the list from which a theme is randomly selected:
-# OMB_THEME_RANDOM_CANDIDATES=("font" "powerline-light" "minimal")
+# Load the bundled ys theme.
+OSH_THEME="ys"
 
 # Uncomment the following line to use case-sensitive completion.
 # OMB_CASE_SENSITIVE="true"
@@ -129,6 +123,28 @@ plugins=(
 source "$OSH"/oh-my-bash.sh
 
 # User configuration
+
+# History
+HISTSIZE=100000
+HISTFILESIZE=200000
+HISTTIMEFORMAT="%F %T  "
+
+# Ubuntu directory listing aliases
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+
+# Directory navigation (autocd requires Bash 4 or newer)
+if ((BASH_VERSINFO[0] >= 4)); then
+  shopt -s autocd
+fi
+shopt -s cdspell
+
+# Keep local executables on PATH across repeated shell initialization.
+if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+  export PATH="$HOME/.local/bin:$PATH"
+fi
+
 # export MANPATH="/usr/local/man:$MANPATH"
 
 # You may need to manually set your language environment

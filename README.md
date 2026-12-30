@@ -1,12 +1,15 @@
-Oh My Bash is an open source, community-driven framework for managing your [bash](https://www.gnu.org/software/bash/) configuration.
+# Oh My Bash with ys
 
-Sounds boring. Let's try again.
+This fork of [Oh My Bash](https://github.com/ohmybash/oh-my-bash) bundles a single theme, [`ys`](themes/ys/ys.theme.sh), inspired by [Yad Smood’s Oh My Zsh theme](https://github.com/ohmyzsh/ohmyzsh/blob/master/themes/ys.zsh-theme).
+The first line shows your user, host, working directory, repository status and time. The second line leaves room for your command.
 
-Oh My Bash will not make you a 10x developer...but you might feel like one.
+```text
+# ys @ laptop in ~/project on git:main x [21:47:42] C:1
+$
+```
 
-Once installed, your terminal shell will become the talk of the town or your money back! With each keystroke in your command prompt, you'll take advantage of the hundreds of powerful plugins and beautiful themes. Strangers will come up to you in cafés and ask you, "that is amazing! are you some sort of genius?"
-
-Finally, you'll begin to get the sort of attention that you have always felt you deserved. ...or maybe you'll use the time that you're saving to start flossing more often.
+A green `o` means the working tree is clean. A red `x` indicates changes.
+The prompt shows an exit code such as `C:1` only when the last command failed.
 
 ## Getting Started
 
@@ -25,13 +28,13 @@ Oh My Bash is installed by running one of the following commands in your termina
 #### via curl
 
 ```shell
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmybash/oh-my-bash/master/tools/install.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/zarshallwe/oh-my-bash/master/tools/install.sh)"
 ```
 
 #### via wget
 
 ```shell
-bash -c "$(wget https://raw.githubusercontent.com/ohmybash/oh-my-bash/master/tools/install.sh -O -)"
+bash -c "$(wget https://raw.githubusercontent.com/zarshallwe/oh-my-bash/master/tools/install.sh -O -)"
 ```
 
 This replaces `~/.bashrc` with the version provided by Oh My Bash. The original `.bashrc` is backed up with the name `~/.bashrc.omb-TIMESTAMP`.
@@ -49,7 +52,7 @@ fi
 
 ### Plugins
 
-Oh My Bash comes with a shit load of plugins to take advantage of. You can take a look in the [plugins](https://github.com/ohmybash/oh-my-bash/tree/master/plugins) directory and/or the [wiki](https://github.com/ohmybash/oh-my-bash/wiki/Plugins) to see what's currently available.
+Oh My Bash comes with a shit load of plugins to take advantage of. You can take a look in the [plugins](plugins) directory and/or the [wiki](https://github.com/ohmybash/oh-my-bash/wiki/Plugins) to see what's currently available.
 
 #### Enabling Plugins
 
@@ -75,59 +78,15 @@ For example, if you want the `tmux-autoattach` plugin to only run on SSH session
 
 Most plugins (should! we're working on this) include a __README__, which documents how to use them.
 
-### Themes
+### Using the ys theme
 
-We'll admit it. Early in the Oh My Bash world, we may have gotten a bit too theme happy. We have over one hundred themes now bundled. Most of them have [screenshots](https://github.com/ohmybash/oh-my-bash/wiki/Themes) on our wiki or alternatively [oh-my-zsh](https://github.com/robbyrussell/oh-my-zsh/wiki/themes) wiki.
+New installations use `ys` by default. If you're upgrading from a version with other themes, replace the existing `OSH_THEME` setting in `~/.bashrc` before sourcing `oh-my-bash.sh`:
 
-#### Selecting a Theme
-
-_The font theme is the default one. It's not the fanciest one. It's not the simplest one. It's just the right one for the original maintainer of Oh My Bash._
-
-Once you find a theme that you want to use, you will need to edit the `~/.bashrc` file. You'll see an environment variable (all caps) in there that looks like:
-
-```shell
-OSH_THEME="font"
+```bash
+OSH_THEME="ys"
 ```
 
-To use a different theme, simply change the value to match the name of your desired theme. For example:
-
-```shell
-OSH_THEME="agnoster" # (this is one of the fancy ones)
-# you might need to install a special Powerline font on your console's host for this to work
-# see https://github.com/ohmybash/oh-my-bash/wiki/Themes#agnoster
-```
-
-Open up a new terminal window and your prompt should look something like this:
-
-![Font theme](themes/font/font-dark.png)
-
-In case you did not find a suitable theme for your needs, please have a look
-at the wiki for [more of them](https://github.com/ohmybash/oh-my-bash/wiki/Themes).
-
-If you're feeling feisty, you can let the computer select one randomly for you each time you open a new terminal window.
-
-```shell
-OSH_THEME="random" # (...please let it be pie... please be some pie..)
-```
-
-If you want to randomly select a theme from a specified list, you can set the
-list in the following array:
-
-```shell
-OMB_THEME_RANDOM_CANDIDATES=("font" "powerline-light" "minimal")
-```
-
-If there are themes you don't like, you can add them to an ignored list:
-
-```shell
-OMB_THEME_RANDOM_IGNORED=("powerbash10k" "wanelo")
-```
-
-The selected theme name can be checked by the following command:
-
-```shell
-$ echo "$OMB_THEME_RANDOM_SELECTED"
-```
+Run `source ~/.bashrc` to reload the configuration. See the [theme guide](themes/THEMES.md) for prompt settings.
 
 ## Advanced Topics
 
@@ -144,7 +103,7 @@ The default location is `~/.oh-my-bash` (hidden in your home directory)
 If you'd like to change the install directory with the `OSH` environment variable, either by running `export OSH=/your/path` before installing, or by setting it before the end of the install pipeline like this:
 
 ```shell
-export OSH="$HOME/.dotfiles/oh-my-bash"; bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmybash/oh-my-bash/master/tools/install.sh)"
+export OSH="$HOME/.dotfiles/oh-my-bash"; bash -c "$(curl -fsSL https://raw.githubusercontent.com/zarshallwe/oh-my-bash/master/tools/install.sh)"
 ```
 
 #### Unattended install
@@ -154,7 +113,7 @@ flag `--unattended` to the `install.sh` script. This will have the effect of not
 the default shell, and also won't run `bash` when the installation has finished.
 
 ```sh
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmybash/oh-my-bash/master/tools/install.sh)" --unattended
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/zarshallwe/oh-my-bash/master/tools/install.sh)" --unattended
 ```
 
 #### System-wide installation
@@ -162,7 +121,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmybash/oh-my-bash/mast
 For example, Oh My Bash can be installed to `/usr/local/share/oh-my-bash` for the system-wide installation by specifying the option `--prefix=PREFIX`.
 
 ```sh
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmybash/oh-my-bash/master/tools/install.sh)" --prefix=/usr/local
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/zarshallwe/oh-my-bash/master/tools/install.sh)" --prefix=/usr/local
 ```
 
 To enable Oh My Bash, the Bash startup file `.bashrc` needs to be manually set up by each user.
@@ -178,7 +137,7 @@ cp /usr/local/share/oh-my-bash/bashrc ~/.bashrc
 ##### 1. Clone the repository:
 
 ```shell
-git clone https://github.com/ohmybash/oh-my-bash.git ~/.oh-my-bash
+git clone https://github.com/zarshallwe/oh-my-bash.git ~/.oh-my-bash
 ```
 
 ##### 2. *Optionally*, backup your existing `~/.bashrc` file:
@@ -212,7 +171,7 @@ If you have any hiccups installing, here are a few common fixes.
 * You _might_ need to modify your `PATH` in `~/.bashrc` if you're not able to find some commands after switching to `oh-my-bash`.
 * If you installed manually or changed the install location, check the `OSH` environment variable in `~/.bashrc`.
 
-### Customization of  Plugins and Themes
+### Customizing plugins and the ys theme
 
 If you want to override any of the default behaviors, just add a new file (ending in `.sh`) in the `custom/` directory.
 
@@ -228,8 +187,8 @@ instead of the original one when it is enabled through
 
 ```bash
 $ mkdir -p "$OSH_CUSTOM/themes"
-$ cp -r {"$OSH","$OSH_CUSTOM"}/themes/agnoster
-$ EDIT "$OSH_CUSTOM/themes/agnoster/agnoster.theme.sh"
+$ cp -r {"$OSH","$OSH_CUSTOM"}/themes/ys
+$ EDIT "$OSH_CUSTOM/themes/ys/ys.theme.sh"
 ```
 
 If you would like to track the upstream changes for your customized version of
@@ -243,33 +202,13 @@ directory so that it will be loaded instead of the original one.
 
 ### Configuration
 
-#### Enable/disable python venv
+#### Python virtual environments
 
-The python virtualenv/condaenv information in the prompt may be enabled by the following line in `~/.bashrc`.
-
-```bash
-OMB_PROMPT_SHOW_PYTHON_VENV=true
-```
-
-Some themes turn on it by default.  If you would like to turn it off, you may disable it by the following line in `~/.bashrc`:
+By default, `ys` shows the name of the active Python virtual environment from `VIRTUAL_ENV`. To hide it, add this line to `~/.bashrc` before loading Oh My Bash:
 
 ```bash
 OMB_PROMPT_SHOW_PYTHON_VENV=false
 ```
-
-#### Enable/disable Spack environment information
-
-To enable the Spack environment information in the prompt, please set the
-following shell variable in `~/.bashrc`:
-
-```bash
-OMB_PROMPT_SHOW_SPACK_ENV=true
-```
-
-If the theme supports it, the information of the currently active Spack
-environment will be shown.  If the theme you use does not support the Spack
-environment information, a pull request to add it is welcome.  See the `font`
-theme as an example implementation of including the Spack environment.
 
 #### Disable internal uses of `sudo`
 
@@ -335,6 +274,5 @@ Thank you so much!
 
 ## License
 
-See [`LICENSE.md`](License.md).
 Oh My Bash is derived from [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh).
 Oh My Bash is released under the [MIT license](LICENSE.md).
